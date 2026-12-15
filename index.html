@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushma Rajbhandari | Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#07131f;--deep:#0e2236;--silver:#c9d6e3;--ivory:#f3f7fa;--mist:#93a8bd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--ivory);font:400 1.05rem/1.7 Manrope,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{width:min(62rem,100% - 3rem);margin:auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05}
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.5rem}
+h1{font-size:clamp(2.6rem,10vw,7rem);letter-spacing:-.02em}
+header p{max-width:32rem;color:var(--mist)}
+a{color:var(--silver);text-underline-offset:.3em}
+a:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+.btn{display:inline-block;padding:.8rem 1.8rem;border:1px solid var(--silver);border-radius:3rem;text-decoration:none;font-weight:600;transition:background .4s,color .4s,transform .4s}
+.btn:hover{background:var(--silver);color:var(--navy);transform:translateY(-3px)}
+section{padding:6rem 0}
+h2{font-size:clamp(2.4rem,6vw,3.8rem);margin-bottom:2rem}
+.work{display:grid;grid-template-columns:1fr 1.4fr;gap:1rem;padding:2rem 0;border-top:1px solid #c9d6e340;color:var(--ivory);text-decoration:none;transition:padding .5s cubic-bezier(.2,.8,.2,1),background .5s}
+.work:hover{padding-inline:1rem;background:var(--deep)}
+.work h3{font-size:1.7rem;color:var(--silver)}
+.work p{color:var(--mist)}
+footer{padding:4rem 0;color:var(--mist)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:600px){.work{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+  <header>
+    <h1>Ayushma Rajbhandari</h1>
+    <p>Second-year B.Sc. (Hons) Data Science student in Kathmandu, looking for a position in IT to put my knowledge to use and learn through practical experience.</p>
+    <a class="btn" href="#contact">Get in touch</a>
+  </header>
+  <section id="education" class="reveal">
+    <h2>Education</h2>
+    <div class="work"><h3>British International College</h3><p>B.Sc. (Hons) Data Science, in partnership with Keele University, England.<br>September 2025 to present, Lalitpur</p></div>
+    <div class="work"><h3>Premier International IB Continuum School</h3><p>Physical Science stream, Nepal Boards (NEB). GPA 3.52<br>2023 to 2025, Lalitpur</p></div>
+    <div class="work"><h3>Rosebud School</h3><p>Secondary Education Examination (SEE). GPA 3.50<br>2015 to 2023, Kathmandu</p></div>
+  </section>
+  <section id="courses" class="reveal">
+    <h2>Coursework</h2>
+    <div class="work"><h3>Second year, semester 1</h3><p>Introduction to Programming (Python); Limit, Series and Calculus; Introductory Mathematics for Data Scientists; Professional Practices in Data Science</p></div>
+    <div class="work"><h3>First year, semester 1</h3><p>Foundations of Computation Theory and Programming (Java); Foundations of Mathematical Methods; Essay Writing for University Study</p></div>
+    <div class="work"><h3>First year, semester 2</h3><p>Seminar Skills Development; Advancing Mathematics; Advancing Programming</p></div>
+  </section>
+  <section id="certificates" class="reveal">
+    <h2>Certifications</h2>
+    <div class="work"><h3>Python for Data Science</h3><p>Summer Training Program 2026, British International College. Training in Python programming and its applications in data science.</p></div>
+    <div class="work"><h3>Certificate of Excellence</h3><p>2025, Premier International IB Continuum School. Chemistry, Physics and Nepali.</p></div>
+  </section>
+  <section id="skills" class="reveal">
+    <h2>Skills</h2>
+    <div class="work"><h3>Programming</h3><p>Python and Java</p></div>
+    <div class="work"><h3>English</h3><p>Excellent speaking, writing and presentation skills</p></div>
+  </section>
+  <section id="contact" class="reveal">
+    <h2>Let’s talk</h2>
+    <a class="btn" href="mailto:ayushmarajbhandari07@gmail.com">Email me</a>
+  </section>
+  <footer>© <span id="year"></span> Ayushma Rajbhandari</footer>
+</main>
+<script>
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let w, h, time = 0, last = 0;
+const target = {x: .65, y: .45}, pointer = {x: .65, y: .45};
+
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  w = innerWidth; h = innerHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+
+// Silk ribbon made of fine threads that bends toward the pointer
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+  const fade = Math.max(.25, 1 - scrollY / h);
+  const lines = w < 600 ? 28 : 46;
+  const g = ctx.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, '#1f5f9900');
+  g.addColorStop(.45, '#3f8fd2');
+  g.addColorStop(.75, '#e3edf5');
+  g.addColorStop(1, '#c9d6e300');
+  ctx.strokeStyle = g;
+  ctx.lineWidth = 1;
+  for (let i = 0; i < lines; i++) {
+    const p = i / lines;
+    ctx.globalAlpha = (.08 + Math.sin(p * Math.PI) * .4) * fade;
+    ctx.beginPath();
+    for (let x = 0; x <= w + 8; x += 8) {
+      const n = x / w;
+      const pull = Math.exp(-((n - pointer.x) ** 2) * 14) * (pointer.y - .55) * h * .35;
+      const y = h * .66
+        + Math.sin(n * 4.2 + time * .45 + p * 2.4) * h * .13
+        + Math.sin(n * 7.5 - time * .3 + p * 5) * h * .05
+        + (p - .5) * h * .22 * Math.cos(n * 3 + time * .2)
+        + pull;
+      x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+// Frame-rate independent, so it moves the same on 60Hz and 120Hz screens
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .05);
+  last = now;
+  if (!still.matches) {
+    time += dt;
+    const ease = 1 - Math.exp(-dt * 2.5);
+    pointer.x += (target.x - pointer.x) * ease;
+    pointer.y += (target.y - pointer.y) * ease;
+    draw();
+  }
+  requestAnimationFrame(frame);
+}
+
+addEventListener('pointermove', e => { target.x = e.clientX / w; target.y = e.clientY / h; });
+addEventListener('resize', resize);
+addEventListener('scroll', () => still.matches && draw(), {passive: true});
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold: .05});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+resize();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
